@@ -1,0 +1,78 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="contact">
+
+    <nav class="navbar">
+        <div class="logo">Girl's Shop</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <div class="contact-box">
+
+            <p>📞 Phone: 0978809014</p>
+            <p>📧 Email: pinkshop515@gmail.com</p>
+            <p>📍 Location: Dire Dawa, Ethiopia</p>
+
+            <h2>Send Message</h2>
+
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" placeholder="Your Email" required>
+
+                <textarea id="message" placeholder="Your Message" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+
+            <p id="successMsg" style="display:none; color:green; font-weight:bold;">
+                ✅ Message Sent Successfully!
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            document.getElementById("successMsg").style.display = "block";
+
+            console.log("Name:", name);
+            console.log("Email:", email);
+            console.log("Message:", message);
+
+            this.reset();
+        });
+
+        document.addEventListener("copy", e => e.preventDefault());
+        document.addEventListener("cut", e => e.preventDefault());
+        document.addEventListener("paste", e => e.preventDefault());
+        document.addEventListener("contextmenu", e => e.preventDefault());
+    </script>
+
+</body>
+</html>

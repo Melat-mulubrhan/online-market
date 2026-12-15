@@ -1,0 +1,114 @@
+ <!DOCTYPE html>
+<html> 
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="signup">
+
+<nav class="navbar">
+    <div class="logo">Girl's Shop</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="signup.html">Sign Up</a>
+    </div>
+</nav>
+
+<h1>Create Account</h1>
+
+<p id="error" style="color:red;"></p>
+
+<input type="text" id="fullname" placeholder="Full Name"><br><br>
+
+<input type="email" id="email" placeholder="Email" required><br><br>
+
+<input type="password" id="password" placeholder="Password" required minlength="6"><br><br>
+
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required><br><br>
+
+<span id="matchIcon"></span>
+
+<br><br>
+<button onclick="validateForm()">Create Account</button>
+
+<p>
+    Already have an account?
+    <a href="login.html">Login</a>
+</p>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("fullname").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let error = document.getElementById("error");
+    let icon = document.getElementById("matchIcon");
+
+    let hasNumber = /\d/;
+    let hasUpper = /[A-Z]/;
+    let hasSymbol = /[!@#$%^&*]/;
+
+    // check empty fields
+    if (name === "") {
+        error.textContent = "Please enter your full name";
+        return;
+    }
+
+    if (password.length < 6) {
+        error.textContent = "Password must be at least 6 characters";
+        return;
+    }
+
+    if (!hasNumber.test(password)) {
+        error.textContent = "Password must include a number";
+        return;
+    }
+
+    if (!hasUpper.test(password)) {
+        error.textContent = "Password must include uppercase letter";
+        return;
+    }
+
+    if (!hasSymbol.test(password)) {
+        error.textContent = "Password must include symbol (!@#$)";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        error.textContent = "Passwords do not match!";
+        icon.textContent = "❌";
+        icon.style.color = "red";
+        return;
+    }
+
+    // match icon success
+    icon.textContent = "✔️";
+    icon.style.color = "green";
+
+    // SAVE USER STATUS
+    localStorage.setItem("signedUp", "true");
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("userName", name);
+
+    // success message
+    error.textContent = "Account created successfully!";
+    error.style.color = "green";
+
+    // redirect after short delay
+    setTimeout(() => {
+        window.location.href = "collection.html";
+    }, 800);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,552 @@
+/* ===== RESET ===== */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+     padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* ===== NAVBAR (ALL PAGES) ===== */
+nav{
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background: transparent;
+}
+ .navbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+
+    background: transparent !important; /* remove white background */
+      background: rgba(255, 105, 180, 0.8); /* light pink transparent */
+    backdrop-filter: blur(8px);
+
+} 
+     
+ 
+
+.navbar.show {
+    display: flex; /* show when active */
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-links{
+     display:flex;
+    gap:18px; 
+    flex-wrap:wrap;
+    line-height: 1.2;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:hotpink;
+}
+
+ .nav-links a{
+    text-decoration:none;
+    color:black;
+    font-size:17px;
+    transition:0.3s;
+    padding: 5px 15px;
+ }
+
+.nav-links a:hover{
+    color:hotpink;
+      transform:scale(1.05);
+}
+
+/* ===== HOME PAGE ===== */
+
+.home{
+    background-image:url("shop.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:100vh;
+    position:relative;
+}
+
+.home::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.15);
+    z-index:0;
+}
+
+.hero{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding-top:200px;
+}
+
+.hero h1{
+    color:#ff4fa3;
+    font-size:10vw;
+    font-family:"Brush Script MT", cursive;
+    margin-bottom:10px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.4);
+}
+
+.hero p{
+    color:white;
+    font-size:32px;
+    font-family:"Brush Script MT", cursive;
+    text-shadow:1px 1px 8px rgba(0,0,0,0.5);
+}
+
+/* ===== GENERAL PAGE CONTAINER (ABOUT / CONTACT) ===== */
+
+.container{
+    width:80%;
+    margin:120px auto 40px auto;
+    text-align:center;
+}
+
+/* ===== ABOUT PAGE ===== */
+
+.about{
+    background:#fff0f5;
+    min-height:100vh;
+}
+
+.container h1{
+    color:hotpink;
+    font-size:45px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.box h2{
+    color:hotpink;
+}
+
+/* ===== CONTACT PAGE ===== */
+
+.contact{
+    background:#fff0f5;
+    min-height:100vh;
+}
+
+.contact-box{
+    width:90%;
+    margin:20px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+     max-width: 400px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+
+.contact-box textarea{
+    height:120px;
+}
+
+.contact-box button{
+    width:100%;
+    padding:12px;
+    background:hotpink;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ===== LOGIN PAGE ===== */
+
+.login{
+    background:#fff0f5;
+    min-height:100vh;
+}
+
+.login-box{
+    width:90%;
+    margin:140px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+     max-width: 400px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    background:hotpink;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ===== SIGNUP PAGE ===== */
+
+.signup{
+    background:#fff0f5;
+    min-height:100vh;
+    text-align:center;
+}
+
+.signup h1{
+    color:hotpink;
+    margin-top:120px;
+}
+
+.signup input{
+    width:320px;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+.navbar{
+    position: sticky;
+    top: 0;
+}
+
+.signup button{
+    width:320px;
+    padding:12px;
+    background:hotpink;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.signup a{
+    color:hotpink;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.signup a:hover{
+    text-decoration:underline;
+}
+
+/* ===== ERROR + ICON ===== */
+
+#error{
+    font-weight:bold;
+}
+
+#matchIcon{
+    font-size:22px;
+} 
+ body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    color: black;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+
+.logo {
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.nav-links a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: black;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    border-bottom: 1px solid black;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 300;
+    margin: 40px 0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* SECTION TITLE */
+section h2 {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin: 40px 60px 20px;
+    text-transform: uppercase;
+}
+
+/* GRID */
+.items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0 60px 60px;
+}
+
+/* PRODUCT CARD */
+.product {
+    text-align: center;
+}
+
+/* IMAGE */
+.product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: 0.3s ease;
+}
+
+.product img:hover {
+    transform: scale(1.02);
+}
+
+/* NAME */
+.name {
+    font-size: 13px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* PRICE */
+.price {
+    font-size: 13px;
+    color: #555;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .items {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 20px 40px;
+    }
+}
+.shoe-img{
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+}
+ .lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+ .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+ section {
+    width: 100%;
+    overflow-x: hidden;
+}
+  .buy-now{
+    background-color: hotpink !important;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+h2 {
+    color: hotpink;
+}
+
+ button{
+    display: block;
+    margin: 20px auto;
+    background-color: hotpink;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: deeppink;
+}
+ .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: hotpink;
+}
+
+.nav-links a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: hotpink;
+}
+h1{
+    text-align: center;
+}
+.order-form{
+    width: 90%;
+    margin: 60px auto;
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+     position: static;
+      max-width: 400px;
+}
+textarea{
+    resize: none;
+}
+button{
+    display: block;
+    margin: 20px auto;
+}
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 10vw;
+    }
+
+    .hero p {
+        font-size: 5vw;
+    }
+
+    .items {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .contact-box,
+    .login-box,
+    .order-form {
+        width: 90%;
+    }
+}
+/* COLLECTION PAGE */
+.collection-container {
+    padding: 20px;
+}
+
+/* GLASSY OVERLAY */
+.lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 999;
+}
+
+/* SIGNUP BOX */
+.lock-box {
+    background: rgba(255, 192, 203, 0.8);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
